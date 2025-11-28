@@ -1,0 +1,20 @@
+services:
+  gopkgview1:
+    image: ghcr.io/grishy/gopkgview
+    ports:
+      - "8814:8080"
+    volumes:
+      - .:/app
+    environment:
+      GO_PKGVIEW_ROOT: /app
+      GO_PKGVIEW_GOMOD: /app/go.mod
+
+  gopkgview2:
+    image: ghcr.io/grishy/gopkgview
+    ports:
+      - "8815:8080"
+    volumes:
+      - .:/app
+    environment:
+      GO_PKGVIEW_ROOT: /app/cmd/app1
+      GO_PKGVIEW_GOMOD: /app/go.mod
